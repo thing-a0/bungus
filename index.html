@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنقص</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2efe9;--tb:#e4e0d6;--ink:#1c1b19;--mut:#6b675e;--card:#fff;--ln:#bdb8aa;--act:#d9a400;--b:#2563eb;--g:#15803d;--r:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101418;--tb:#1a2128;--ink:#f1eee6;--mut:#98a2ab;--card:#fbf9f3;--ln:#34404a}}
+:root[data-theme=dark]{--bg:#101418;--tb:#1a2128;--ink:#f1eee6;--mut:#98a2ab;--card:#fbf9f3;--ln:#34404a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,sans-serif}
+body{max-width:520px;margin:0 auto;padding:10px}
+h1{font-size:44px;margin:12px 0 4px;font-weight:800}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 16px;background:var(--ink);color:var(--bg);font-weight:600}
+button.o{background:transparent;color:var(--ink);border:2px solid var(--ln)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.msg{min-height:44px;margin:8px 0;padding:8px 10px;border-left:4px solid var(--act);background:var(--tb);font-size:14px}
+.mid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--tb);padding:10px;border-radius:12px}
+.mid>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mut)}
+.c{width:46px;height:64px;border-radius:7px;background:var(--card);color:#1c1b19;border:1px solid #8a8577;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:18px;line-height:1.1;position:relative}
+.c.r{color:#c11}
+.c.back{background:var(--bk);color:#fff;border-color:rgba(0,0,0,.4);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28)}
+.c.e{background:transparent;border:2px dashed var(--ln);color:var(--mut);font-weight:400;font-size:14px}
+.c.sel{outline:3px solid var(--act);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.pl{background:var(--tb);border-radius:12px;padding:8px;border:2px solid transparent}
+.pl.act{border-color:var(--act)}
+.pl.dn{opacity:.45}
+.hd{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center}
+.row small{display:block;text-align:center;font-size:10px;color:var(--mut)}
+.bn{width:100%;margin-top:8px;padding:8px;background:var(--r);color:#fff;font-size:17px}
+.hand{background:var(--tb);border-radius:12px;padding:10px;display:flex;gap:12px;align-items:center;min-height:90px}
+.hand p{margin:0;font-size:14px;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.ov>div{background:var(--bg);border-radius:14px;padding:20px;max-width:360px;width:100%;line-height:1.7}
+.ov button{margin:10px 6px 0 0}
+.rules{font-size:14px;color:var(--mut);line-height:1.6}
+.mid{background:radial-gradient(circle at 50% 35%,#2f7a55,#17432f);border:4px solid #7a4e26;box-shadow:0 12px 0 #4a2f16,0 22px 26px rgba(0,0,0,.45);transform:perspective(650px) rotateX(16deg);margin-bottom:18px}
+.mid>div{color:#d6eadf}
+.c{box-shadow:0 2px 0 #9a9588,0 6px 9px rgba(0,0,0,.35);background:linear-gradient(160deg,#fff,#ece7da)}
+.c svg{display:block}.ix{position:absolute;left:4px;top:2px;font-size:14px}
+.c.back{background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,rgba(255,255,255,.2) 0 3px,transparent 3px 7px),var(--bk);text-shadow:0 1px 2px #000}
+.c.e{background:transparent;box-shadow:none}
+.hand .c{width:62px;height:86px}.hand .c svg{width:34px;height:34px}.hand .ix{font-size:18px}
+.fl{animation:fl .4s ease-out}@keyframes fl{from{transform:rotateY(90deg) scale(.8)}to{transform:none}}
+.av{width:30px;height:30px}.pl{box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.table{position:relative;height:640px;margin:8px 0}
+.felt{position:absolute;inset:3% 0;border-radius:50%/38%;background:radial-gradient(ellipse at 50% 40%,#2f7a55,#17432f);border:7px solid #7a4e26;box-shadow:0 10px 0 #4a2f16,0 22px 26px rgba(0,0,0,.45)}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(2,auto);gap:8px 10px;z-index:1}
+.center>div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#d6eadf}
+.seat{position:absolute;transform:translate(-50%,-50%);width:106px;padding:6px;z-index:2;background:rgba(16,20,24,.78);color:#f1eee6}
+.seat .c{width:40px;height:56px;font-size:15px}.seat .c svg{width:22px;height:22px}.seat .ix{font-size:12px}
+.seat .hd{font-size:11px;flex-wrap:wrap;gap:2px}.seat .av{width:24px;height:24px}.seat .row{justify-content:space-between}.seat .row small{color:#aeb7be}
+.seat .bn{padding:4px;font-size:14px;margin-top:5px}
+.drop{margin-top:5px;border:2px dashed var(--act);border-radius:8px;text-align:center;font-size:12px;padding:6px 0;color:var(--act);cursor:pointer}
+.table{perspective:900px}.felt{transform:rotateX(10deg)}
+.c{transition:transform .2s}.c.sel{transform:translateY(-6px) rotateX(14deg) scale(1.07)}
+.seat{transition:border-color .3s,transform .35s}.seat.act{transform:translate(-50%,-50%) scale(1.07)}
+.fly{position:fixed;z-index:60;pointer-events:none;transform-style:preserve-3d}.fly .c{width:100%;height:100%}
+.fs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fly .c{transition:none}.fl{animation:none}.msg{border-left:0;border-right:4px solid var(--act)}
+input{font:inherit;padding:10px;border-radius:8px;border:2px solid var(--ln);background:#fff;color:#1c1b19;width:100%;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const FIREBASE_CONFIG={apiKey:"AIzaSyDlSTNMcZLoahA0sXffvmWw5ERkgRcwdZE",authDomain:"bngus-5de2a.firebaseapp.com",databaseURL:"https://bngus-5de2a-default-rtdb.firebaseio.com",projectId:"bngus-5de2a",appId:"1:214002273479:web:bc17783e3a7a49aac902e2"};
+</script>
+<script>
+const SU=['♠','♥','♦','♣'],RED={'♥':1,'♦':1},PH=[0,5,10],BK=['var(--b)','var(--g)','var(--r)'],PN=['0–4','5–9','10–14'];
+let G=null,pick=4;
+const $=s=>document.getElementById(s);
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const DEF=['سارة','عمر','لينا','يوسف','نور'],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let NET=null,NAME='';
+const nm=i=>esc(G&&G.names&&G.names[i]||DEF[i]);
+async function dbq(){try{
+ if(!window.firebase||String(FIREBASE_CONFIG.databaseURL).startsWith('PASTE'))return null;
+ if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+ const rdb=firebase.database(),enc=d=>{const o={...d};if('seats' in o)o.seats=JSON.stringify(o.seats);return o},dec=v=>{if(!v)return v;const o={...v};if(typeof o.seats==='string')o.seats=JSON.parse(o.seats);return o};
+ return{doc:p=>{const r=rdb.ref(p);return{
+  get:async()=>{const x=await r.get();return{exists:x.exists(),data:()=>dec(x.val())}},
+  set:d=>r.set(enc(d)),update:d=>r.update(enc(d)),
+  onSnapshot:(cb,er)=>{const f=r.on('value',x=>cb({data:()=>dec(x.val())}),er);return()=>r.off('value',f)}}}}
+}catch(e){return null}}
+async function onlineMenu(){
+ const db=await dbq();
+ if(!db){$('app').innerHTML="<h2>العب أونلاين</h2><p class='rules'>إعدادات Firebase ناقصة. افتح ملف index.html وحط إعدادات مشروعك مكان كلمة PASTE.</p><button onclick='setup()'>رجوع</button>";return}
+ $('app').innerHTML=`<h2>العب أونلاين</h2><input value='${esc(NAME)}' placeholder='اسمك' maxlength='12' oninput='NAME=this.value'><p><b>سوّ غرفة</b> لـ</p><div style='display:flex;gap:8px'>${[2,3,4,5].map(n=>`<button class='${n==pick?'':'o'}' onclick='pick=${n};onlineMenu()'>${n}</button>`).join('')}<button onclick='mkRoom()'>سوّ الغرفة</button></div><p><b>أو ادخل بكود</b></p><input id='cd' placeholder='كود الغرفة' maxlength='4' style='text-transform:uppercase'><p><button onclick='joinRoom()'>ادخل</button> <button class='o' onclick='setup()'>رجوع</button></p>`}
+function mk(code,db){NET={db,code,cid:Math.random().toString(36).slice(2),ref:db.doc('games/'+code),my:-1,last:'',rev:0}}
+async function mkRoom(){const db=await dbq();if(!db)return;mk(Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''),db);
+ const seats=Array(pick).fill(null);seats[0]={cid:NET.cid,name:(NAME||'لاعب 1').slice(0,12)};
+ await NET.ref.set({n:pick,host:NET.cid,seats,started:false,state:'',rev:0,by:''});listen()}
+async function joinRoom(){const db=await dbq();if(!db)return;mk($('cd').value.trim().toUpperCase(),db);
+ const s=await NET.ref.get();if(!s.exists){NET=null;$('app').insertAdjacentHTML('beforeend','<p>ما فيه غرفة بهالكود.</p>');return}
+ listen();await claim()}
+async function claim(){const d=(await NET.ref.get()).data(),seats=d.seats.slice(),k=seats.indexOf(null);if(k<0)return;
+ seats[k]={cid:NET.cid,name:(NAME||'لاعب '+(k+1)).slice(0,12)};try{await NET.ref.update({seats})}catch(e){$('app').insertAdjacentHTML('beforeend','<p>ما قدرت تجلس ('+esc(e.code||e.message)+'). غالباً ما عندك صلاحية المشاركة، صاحب الصفحة لازم يعطيك صلاحية «مساهم» من «مشاركة».</p>')}}
+function listen(){NET.un=NET.ref.onSnapshot(s=>{const d=s.data();if(!d)return;NET.d=d;NET.my=d.seats.findIndex(x=>x&&x.cid===NET.cid);
+ if(!d.started){lobby();return}
+ if(d.by===NET.cid)return;
+ NET.rx=1;G=JSON.parse(d.state);NET.last=d.state;render();NET.rx=0},e=>{$('app').innerHTML='<p>ما قدرت أوصل للغرفة: '+esc(e.message||e.code)+"</p><button onclick='setup()'>Back</button>"})}
+function lobby(){const d=NET.d;
+ $('app').innerHTML=`<h2>غرفة ${NET.code}</h2><p class='rules'>خلّ أصحابك يفتحون الصفحة، ويضغطون «العب أونلاين»، ويدخلون بهالكود.</p><p class='rules'>أو أرسل لهم هذا الرابط: <b dir='ltr'>${esc(location.href.split('#')[0])}#${NET.code}</b></p>`+d.seats.map((x,i)=>`<p>الكرسي ${i+1}: ${x?esc(x.name)+(x.cid===NET.cid?' (أنت)':''):'ننتظر…'}</p>`).join('')+(NET.my<0&&d.seats.includes(null)?"<button onclick='claim()'>اجلس</button>":'')+(d.host===NET.cid?`<button ${d.seats.includes(null)?'disabled':''} onclick='startOnline()'>ابدأ اللعبة</button>`:'<p>ننتظر صاحب الغرفة يبدأ…</p>')}
+function startOnline(){const d=NET.d;G={n:d.n,phase:0,pts:Array(d.n).fill(0),lightning:false,names:d.seats.map(x=>x.name)};startPhase()}
+async function push(){if(NET.busy){NET.dirty=1;return}
+ const s=JSON.stringify(G);if(s===NET.last)return;
+ NET.busy=1;NET.rev++;NET.last=s;
+ try{await NET.ref.update({state:s,started:true,rev:NET.rev,by:NET.cid})}catch(e){G.msg='ما انحفظت الحركة: '+esc(e.code||e.message);render()}
+ NET.busy=0;if(NET.dirty){NET.dirty=0;push()}}
+['draw','place','bin','startPhase','tapPl','tapMid'].forEach(n=>{const o=window[n],w=n!=='tapPl'&&n!=='tapMid';window[n]=function(...a){
+ if(NET&&G&&!NET.rx&&n!=='startPhase'&&(n==='bin'?a[0]!==NET.my:G.turn!==NET.my||(n==='draw'&&a[0]!==NET.my)))return;
+ const r=o.apply(this,a);if(NET&&w)push();return r}});
+const SK=['#f2c9a0','#c98f62','#8d5a3b','#f0d2b6','#a86f4a'],HR=['#2b1d12','#111','#6b3b1a','#c9a227','#3a2a4a'];
+const av=(i,m)=>`<svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${['#8ab4f8','#f4a261','#90be6d','#e76f51','#b392ac'][i]}"/><path d="M8 40c0-9 5-12 12-12s12 3 12 12z" fill="#34495e"/><circle cx="20" cy="19" r="9" fill="${SK[i]}"/><path d="M10.5 18c0-9 19-9 19 0c-3-4-16-4-19 0z" fill="${HR[i]}"/><circle cx="16.5" cy="19" r="1.2" fill="#222"/><circle cx="23.5" cy="19" r="1.2" fill="#222"/>${m==='sad'?'<path d="M16 25q4-3 8 0" stroke="#222" fill="none" stroke-width="1.4"/>':m==='happy'?'<path d="M16 23q4 4 8 0" stroke="#222" fill="none" stroke-width="1.4"/>':'<path d="M17 24h6" stroke="#222" stroke-width="1.4"/>'}</svg>`;
+const SV={'♥':'<path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 11 19 15 12 21z"/>','♦':'<path d="M12 2l8 10-8 10-8-10z"/>','♠':'<path d="M12 2C6 8 3 11 3 14.5A4.5 4.5 0 0 0 11 17c0 3-1 4-3 5h8c-2-1-3-2-3-5a4.5 4.5 0 0 0 8-2.5C21 11 18 8 12 2z"/>','♣':'<circle cx="12" cy="7" r="4.5"/><circle cx="6.5" cy="14" r="4.5"/><circle cx="17.5" cy="14" r="4.5"/><path d="M11 14h2l2 8H9z"/>'};
+const su=(u,s)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor">${SV[u]}</svg>`;
+function endTurn(){if(G.hand){G.sel='hand';place({k:'pl',i:G.turn})}}
+const qs=s=>document.querySelector(s),R=e=>e&&e.getBoundingClientRect(),back=()=>`<div class="c back" style="--bk:${BK[G.lightning?0:G.phase]}"></div>`;
+function fly(front,a,b,o={}){
+ if(!a||!b||matchMedia('(prefers-reduced-motion:reduce)').matches){o.done&&o.done();return}
+ const el=document.createElement('div');el.className='fly';
+ el.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+ el.innerHTML=o.back?`<div class="fs" style="transform:rotateY(180deg)">${front}</div><div class="fs">${o.back}</div>`:front;
+ document.body.appendChild(el);
+ const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2,arc=-Math.min(o.back?24:110,Math.hypot(dx,dy)/3),s=b.width/a.width,P='perspective(700px) ';
+ el.animate([{transform:P+'translate3d(0,0,0)'},{transform:`${P}translate3d(${dx/2}px,${dy/2+arc}px,${o.back?30:90}px) rotateX(${o.back?0:22}deg) rotateZ(${o.back?0:dx>0?6:-6}deg) rotateY(${o.back?90:0}deg) scale(${o.back?1.04:1.3})`,offset:.5},{transform:`${P}translate3d(${dx}px,${dy}px,0) rotateY(${o.back?180:0}deg) scale(${s})`}],{duration:o.dur||560,delay:o.delay||0,fill:'backwards',easing:o.back?'ease-in-out':'cubic-bezier(.3,.7,.3,1)'}).onfinish=()=>{el.remove();o.done&&o.done()}}
+function land(c,fr,t){const d=t.k==='mid'?qs('[data-m="'+t.u+'"] .c'):qs('[data-p="'+t.i+'"] .c');
+ if(!d||!fr)return;d.style.visibility='hidden';fly(cd(c),fr,R(d),{done:()=>d.style.visibility=''})}
+const PS={2:[[50,86],[50,13]],3:[[50,88],[24,20],[76,20]],4:[[50,87],[15,50],[50,13],[85,50]],5:[[50,88],[16,64],[27,16],[73,16],[84,64]]};
+const pos=i=>{const[x,y]=PS[G.n][NET?(i-NET.my+G.n)%G.n:i];return `left:${x}%;top:${y}%`};
+function fix(p){const c=p.c,l=p.loc;if(!c||!l)return;const a=l.k==='mid'?G.mid[l.u]:G.pl[l.i].exp;if(a[a.length-1]!==c)return;
+ a.pop();const u=SU.find(u=>legal(c,{k:'mid',u}));
+ if(u){G.mid[u].push(c);G.msg+=' '+c.v+c.u+' تروح للنص.'}
+ else if(p.w==='illegal move'){G.pl[p.p].exp.push(c);G.msg+=' '+c.v+c.u+' ترجع عند '+nm(p.p)+'.'}
+ else a.push(c)}
+function setup(){G=null;if(NET&&NET.un)NET.un();NET=null;$('app').innerHTML=`<h1>بنقص</h1><p class="rules">لعبة بجوال واحد تمرّونه بينكم. خلّص أوراقك المقفّلة والمكشوفة قبل الباقين. فيها ٣ مراحل: الأزرق من 0 إلى 4، الأخضر من 5 إلى 9، والأحمر من 10 إلى 14. اللي يخلّص أول ياخذ أكثر نقاط، ومن يجمع أعلى مجموع يفوز.</p>
+<p><b>عدد اللاعبين</b></p><div style="display:flex;gap:8px">${[2,3,4,5].map(n=>`<button class="${n==pick?'':'o'}" onclick="pick=${n};setup()">${n}</button>`).join('')}</div>
+<p><button onclick="newGame(pick)">ابدأ اللعبة</button> <button class="o" onclick="onlineMenu()">العب أونلاين</button></p>
+<p class="rules">اضغط على كومتك عشان تسحب. بعدين اضغط الورقة اللي سحبتها وحطّها في النص، أو على ورقة لاعب ثاني (لازم تكون أكبر بواحد من ورقته)، أو اضغط «حطّها هنا» عند كرسيك عشان ينتهي دورك. تقدر تحرّك ورقتك المكشوفة بعد. وإذا شفت غلطة قول «بنقص»، بس لا تقولها غلط لأنك بتدفع الثمن.</p>`}
+function newGame(n){G={n,phase:0,pts:Array(n).fill(0),lightning:false};startPhase()}
+function startPhase(only){
+ const s=G.lightning?0:PH[G.phase],act=only||[...Array(G.n).keys()],d=[];
+ for(let v=s;v<s+5;v++)for(const u of SU)d.push({v,u});
+ sh(d);Object.assign(G,{s,act,mid:{'♠':[],'♥':[],'♦':[],'♣':[]},pl:Array(G.n).fill(0).map((_,i)=>({cov:[],exp:[],done:false,out:!act.includes(i)})),turn:act[0],hand:null,sel:null,pend:null,rank:[],ov:null,t:10,msg:G.lightning?'جولة البرق: أول واحد يخلّص أوراقه يفوز.':'بدت المرحلة '+(G.phase+1)+'. دور '+nm(act[0])+' يسحب.'});
+ const o=sh(act.slice());d.forEach((c,i)=>G.pl[o[i%o.length]].cov.push(c));render()}
+function draw(i){
+ if(i!==G.turn||G.hand||G.ov)return;
+ const p=G.pl[i];
+ if(!p.cov.length&&p.exp.length){p.cov=p.exp;p.exp=[]}
+ if(!p.cov.length)return;
+ if(G.pend&&G.pend.p!==i)G.pend=null;
+ G.hand=p.cov.shift();G.sel='hand';G.t=10;G.fresh=1;G.mood={};G.msg=nm(i)+' سحب '+G.hand.v+G.hand.u;const fr=R(qs('[data-d="'+i+'"] .c'));render();const d=qs('[data-h] .c');if(fr&&d){d.style.visibility='hidden';fly(cd(G.hand),fr,R(d),{back:back(),dur:700,done:()=>d.style.visibility=''})}}
+function legal(c,t){
+ if(t.k==='mid'){const pile=G.mid[t.u];if(c.u!==t.u)return false;
+  if(!pile.length)return c.v===G.s;
+  return SU.every(u=>G.mid[u].length)&&pile[pile.length-1].v===c.v-1}
+ const e=G.pl[t.i].exp;return t.i!==G.turn&&!G.pl[t.i].done&&e.length>0&&e[e.length-1].v===c.v-1}
+function anyLegal(c){return SU.some(u=>legal(c,{k:'mid',u}))||G.act.some(i=>legal(c,{k:'pl',i}))}
+function place(t){
+ if(G.ov||!G.sel)return;
+ const me=G.pl[G.turn],own=t.k==='pl'&&t.i===G.turn;
+ const c=G.sel==='hand'?G.hand:me.exp[me.exp.length-1];
+ if(!c||(own&&G.sel==='top'))return;
+ const ok=own||legal(c,t),fr=R(G.sel==='hand'?qs('[data-h] .c'):qs('[data-p="'+G.turn+'"] .c'));
+ if(G.sel==='hand')G.hand=null;else me.exp.pop();
+ if(t.k==='mid')G.mid[t.u].push(c);else G.pl[t.i].exp.push(c);
+ G.msg=nm(G.turn)+' لعب '+c.v+c.u+(t.k==='mid'?' في النص':own?' عند أوراقه':' على '+nm(t.i));
+ if(!ok)G.pend={p:G.turn,w:'illegal move',c,loc:t};
+ if(own){const under=me.exp.length>1?me.exp[me.exp.length-2]:null;
+  if(anyLegal(c)||(under&&anyLegal(under)))G.pend={p:G.turn,w:'missed a move',c,loc:t};
+  G.sel=null;next()}
+ else G.sel=G.hand?'hand':null;
+ check();render();land(c,fr,t)}
+function next(){do{G.turn=(G.turn+1)%G.n}while(G.pl[G.turn].out||G.pl[G.turn].done);G.hand=null;G.sel=null;G.t=10}
+function check(){
+ G.act.forEach(i=>{const p=G.pl[i];if(!p.done&&!p.cov.length&&!p.exp.length&&!(G.hand&&G.turn===i)){p.done=true;G.rank.push(i);G.mood=G.mood||{};G.mood[i]='happy';G.msg=nm(i)+' خلّص كل أوراقه!'}});
+ if(G.rank.length>=G.act.length-1||(G.lightning&&G.rank.length>=1)){end();return}
+ if(G.pl[G.turn].done)next()}
+function bin(i){
+ if(G.ov)return;
+ const real=G.pend&&G.pend.p!==i,to=real?G.pend.p:i;let n=0;const fr=[];
+ G.act.forEach(j=>{const q=G.pl[j];if(j===to||q.done)return;const c=q.cov.length?q.cov.pop():q.exp.pop();if(c){G.pl[to].cov.push(c);n++;fr.push(R(qs('[data-d="'+j+'"] .c')))}});
+ G.msg=real?'بنقص! '+nm(to)+' غلط ('+(G.pend.w==='illegal move'?'لعبة غلط':'فاتته لعبة')+') وياخذ '+n+' ورقات.':'بنقص غلط! '+nm(i)+' ياخذ '+n+' ورقات.';
+ if(real){fix(G.pend);G.pend=null}if(to===G.turn&&!G.pl[to].done){if(G.hand)G.pl[to].exp.push(G.hand);next();G.msg+=' الدور يروح لـ '+nm(G.turn)+'.'}G.mood={};G.mood[to]='sad';check();render();const dk=qs('[data-d="'+to+'"] .c');fr.forEach((r,k)=>fly(back(),r,R(dk),{delay:k*110}))}
+function tapPl(i){
+ if(G.ov)return;
+ if(i===G.turn){if(G.pl[i].exp.length)G.sel=G.sel==='top'?(G.hand?'hand':null):'top';render()}
+ else place({k:'pl',i})}
+const tapMid=u=>place({k:'mid',u});
+function end(){
+ G.act.forEach(i=>{if(!G.pl[i].done){G.pl[i].done=true;G.rank.push(i)}});
+ const m=G.act.length;let h;
+ if(G.lightning){h=`<h2>⚡ فاز ${nm(G.rank[0])}!</h2><button onclick="setup()">لعبة جديدة</button>`}
+ else{G.rank.forEach((i,k)=>G.pts[i]+=m-1-k);
+  h=`<h3>نتايج المرحلة ${G.phase+1}</h3>`+G.rank.map((i,k)=>`${k+1}. ${nm(i)} +${m-1-k}`).join('<br>');
+  if(G.phase<2)h+=`<br><button onclick="G.phase++;startPhase()">المرحلة الجاية (${PN[G.phase+1]})</button>`;
+  else{const mx=Math.max(...G.pts),t=G.pts.map((p,i)=>p===mx?i:-1).filter(i=>i>=0);
+   h+='<hr><b>المجموع</b><br>'+G.pts.map((p,i)=>nm(i)+': '+p).join('<br>')+'<br>';
+   h+=t.length>1?`تعادل بين ${t.map(nm).join(' و')}.<br><button onclick="G.lightning=true;startPhase([${t}])">⚡ جولة البرق</button>`:`<h2>🏆 فاز ${nm(t[0])}!</h2><button onclick="setup()">لعبة جديدة</button>`}}
+ G.ov=h;render()}
+const cd=(c,x='')=>`<div class="c ${RED[c.u]?'r':''} ${x}"><b class="ix">${c.v}</b>${su(c.u,28)}</div>`;
+function render(){
+ const ph=G.lightning?0:G.phase,mid=SU.map(u=>{const p=G.mid[u],t=p[p.length-1];return `<div data-m="${u}" onclick="tapMid('${u}')">${t?cd(t):`<div class="c e">${G.s}${u}</div>`}<span>${u} ${p.length}/5</span></div>`}).join('');
+ const pls=[...Array(G.n).keys()].filter(i=>!G.pl[i].out).map(i=>{const p=G.pl[i],t=p.exp[p.exp.length-1],mine=i===G.turn;
+  return `<div class="pl seat ${mine?'act':''} ${p.done?'dn':''}" style="${pos(i)}"><div class="hd"><span style="display:flex;gap:6px;align-items:center">${av(i,(G.mood||{})[i])}<b>${nm(i)}${p.done?' ✓':''}</b></span><span>${G.pts[i]} نقطة</span></div>
+  <div class="row"><div data-d="${i}" onclick="draw(${i})"><div class="c back" style="--bk:${BK[ph]}">${p.cov.length}</div><small>الكومة</small></div>
+  <div data-p="${i}" onclick="tapPl(${i})">${t?cd(t,mine&&G.sel==='top'?'sel':''):'<div class="c e">–</div>'}<small>${p.exp.length} مكشوفة</small></div></div>
+  ${mine&&G.hand?`<div class="drop" onclick="endTurn()">حطّها هنا</div>`:''}<button class="bn" onclick="bin(${i})">بنقص</button></div>`}).join('');
+ const h=G.hand?`<div data-h onclick="G.sel='hand';render()">${cd(G.hand,(G.sel==='hand'?'sel ':'')+(G.fresh?(G.fresh=0,'fl'):''))}</div><p>اضغط وين تبي تحطها: النص، أو ورقة أكبر منها بواحد، أو «حطّها هنا» عند كرسيك. وتقدر تضغط ورقتك المكشوفة تحرّكها بدالها.</p>`:`${NET&&G.turn!==NET.my?`<p>ننتظر ${nm(G.turn)}…</p>`:`<button onclick="draw(${G.turn})">${nm(G.turn)}: اسحب</button>`}<p>أو اضغط ورقتك المكشوفة تحرّكها أول.</p>`;
+ $('app').innerHTML=`<div class="bar"><span><i class="dot" style="background:${BK[ph]}"></i>${G.lightning?'البرق':'المرحلة '+(G.phase+1)+' · '+PN[ph]}</span><span>${G.lightning?'⏱ '+G.t+' ث · ':''}دور ${nm(G.turn)}</span></div>
+ <div class="msg">${G.msg}</div><div class="table"><div class="felt"></div><div class="center">${mid}</div>${pls}</div><div class="hand">${h}</div>
+ ${G.ov?`<div class="ov"><div>${G.ov}</div></div>`:''}`}
+setInterval(()=>{if(!G||!G.lightning||G.ov)return;G.t--;if(G.t<=0){G.t=10;if(G.hand){G.sel='hand';place({k:'pl',i:G.turn})}else draw(G.turn)}else render()},1000);
+setup();if(/^#[A-Za-z]{4}$/.test(location.hash))onlineMenu().then(()=>{$('cd').value=location.hash.slice(1).toUpperCase()});
+</script>
+</body>
+</html>
